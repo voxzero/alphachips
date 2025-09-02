@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alpha Chips - Batata Doce Frita</title>
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <style>
+    /* Estilos do carrinho */
+    #carrinho {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff9100;
+      color: white;
+      font-size: 30px;
+      padding: 15px;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #ff9100;
+      cursor: pointer;
+      z-index: 999;
+      transition: transform 0.3s;
+    }
+    #carrinho:hover {
+      transform: scale(1.1);
+    }
+    /* Modal */
+    #checkoutModal.hidden {
+      display: none;
+    }
+    #checkoutModal.flex {
+      display: flex;
+    }
+    #checkoutModal {
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    .modal-content input {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .modal-content button {
+      background-color: #ff9100;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s;
+    }
+    .modal-content button:hover {
+      background-color: #e57e00;
+    }
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    #qrCodeContainer {
+      margin-top: 20px;
+      flex-direction: column;
+      align-items: center;
+      display: none;
+    }
+    #qrCode {
+      width: 200px;
+      height: 200px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home" style="color: rgb(47, 201, 27); text-decoration: none; font-weight: bold; font-size: 16px;">Início</a></li>
+        <li><a href="#sobre" style="color:  rgb(47, 201, 27); text-decoration: none; font-weight: bold; font-size: 16px;">Sobre</a></li>
+        <li><a href="#produtos" style="color:  rgb(47, 201, 27); text-decoration: none; font-weight: bold; font-size: 16px;">Produtos</a></li>
+        <li><a href="#equipe" style="color:  rgb(47, 201, 27); text-decoration: none; font-weight: bold; font-size: 16px;">Equipe</a></li>
+        <li><a href="#contato" style="color:  rgb(47, 201, 27); text-decoration: none; font-weight: bold; font-size: 16px;">Contato</a></li>
+  
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Seção Home (Banner) -->
+  <section id="home">
+    <div class="home-banner">
+      <img src="imagembanner.jpg" alt="Banner da Alpha Chips" class="banner-img" />
+      <h1>A Melhor Batata Doce Frita!</h1>
+      <p>
+        Sinta o sabor irresistível da batata doce frita. Crocante por fora,
+        macia por dentro. Você não vai querer parar de comer!
+      </p>
+      <button onclick="window.location.href='#produtos'">Experimente Já!</button>
+    </div>
+  </section>
+
+<!-- Seção Sobre -->
+<section id="sobre">
+  <h2>Sobre</h2>
+  <p>
+    O objetivo da Alpha Chips é proporcionar felicidade aos nossos consumidores de uma maneira saudável, oferecendo salgadinhos produzidos com ingredientes de qualidade e de forma sustentável. Nosso compromisso é criar produtos que tragam prazer ao paladar sem preocupações com a procedência ou impacto ambiental. Cada salgadinho é feito com carinho e dedicação.
+  </p> 
+</section>
+  <!-- Seção Produtos -->
+  <section id="produtos">
+    <h2>Nossos Produtos</h2>
+    <div class="produtos-container">
+      <div class="produto">
+        <img src="imagembatata1.jpg" alt="Pequeno Pacote de Batata Doce" />
+        <h3>Batata Doce Frita 1 Un</h3>
+        <p>R$ 0,02</p>
+        <p>Ideal para quem quer experimentar!</p>
+        <button onclick="adicionarAoCarrinho('Batata Doce Frita 1 Un', 0.02)">Comprar Agora</button>
+      </div>
+      <div class="produto">
+        <img src="imagembatata2.jpg" alt="Pacote Médio de Batata Doce" />
+        <h3>Batata Doce Frita 3 Un</h3>
+        <p>R$ 19,99</p>
+        <p>Perfeito para compartilhar com amigos!</p>
+        <button onclick="adicionarAoCarrinho('Batata Doce Frita 3 Un', 19.99)">Comprar Agora</button>
+      </div>
+      <div class="produto">
+        <img src="batatafrita3.jpeg" alt="Pacote Grande de Batata Doce" />
+        <h3>Batata Doce Frita 5 Un</h3>
+        <p>R$ 0,02</p>
+        <p>Para os verdadeiros amantes de batata leve essa quantidade!</p>
+        <button onclick="adicionarAoCarrinho('Batata Doce Frita 5 Un', 0.02)">Comprar Agora</button>
+      </div>
+    </div>
+  </section>
+
+ 
+</section>
+  <!-- Carrinho Flutuante -->
+  <div id="carrinho" onclick="mostrarCheckout()">🛒</div>
+
+  <!-- Modal de Checkout -->
+  <div id="checkoutModal" class="hidden">
+    <div class="modal-content">
+      <span class="close" onclick="fecharCheckout()">&times;</span>
+      <h2>Finalizar Compra</h2>
+      <input type="text" id="nomeCheckout" placeholder="Seu nome" />
+      <input type="email" id="emailCheckout" placeholder="Seu e-mail" />
+      <button onclick="mostrarQrCode()">Mostrar QR Code Pix</button>
+
+      <div id="qrCodeContainer">
+        <h3>Pagamento via Pix</h3>
+        <img src="qrcode-pix.png" alt="QR Code Pix" style="width: 200px; height: 200px;" />
+        <p>Chave Pix: 064.005.081-63</p>
+        <p>Valor: R$ <span id="valorTotal">0,00</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let produtosComprados = [];
+    let valorTotal = 0;
+
+    function adicionarAoCarrinho(produto, valor) {
+      produtosComprados.push(produto);
+      valorTotal += valor;
+      alert(produto + " adicionado ao carrinho!");
+    }
+
+    function mostrarCheckout() {
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.getElementById('checkoutModal').classList.add('flex');
+    }
+
+    function fecharCheckout() {
+      document.getElementById('checkoutModal').classList.remove('flex');
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.getElementById('qrCodeContainer').style.display = 'none';
+    }
+
+    function mostrarQrCode() {
+      const nome = document.getElementById('nomeCheckout').value.trim();
+      const email = document.getElementById('emailCheckout').value.trim();
+
+      if (!nome || !email) {
+        alert("Por favor, preencha todos os campos.");
+        return;
+      }
+
+      if (valorTotal === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+      }
+
+      document.getElementById('qrCodeContainer').style.display = 'flex';
+      document.getElementById('valorTotal').textContent = valorTotal.toFixed(2);
+
+      salvarCompra(nome, email, produtosComprados.join(", "), valorTotal.toFixed(2));
+    }
+
+    function salvarCompra(nome, email, produto, valor) {
+  fetch("https://script.google.com/macros/s/AKfycby8IeL8X8zcXALIbRaQ3uFKP6UWFbx6zwCoIsuIbJ1ZmtYA9I5WzHmJ121QcAE4pInc/exec", {
+    method: "POST",
+    body: JSON.stringify({
+      nome: nome,
+      email: email,
+      produto: produto,
+      valor: valor,
+      data: new Date().toLocaleString("pt-BR")
+    }),
+    headers: {
+      "Content-Type": "application/json"
+    }
+  });
+}
+
+
+  </script>
+
+ 
+
+  <!-- Seção Equipe -->
+  <section id="equipe">
+    <h2>Nossa Equipe</h2>
+    <div class="membros">
+      <div class="membro">
+        <img src="karla.jpeg" alt="Karla Dunker" />
+        <h3>Karla Dunker</h3>
+        <p>Chef Especialista</p>
+      </div>
+      <div class="membro">
+        <img src="clarissa.jpg" alt="Clarissa" />
+        <h3>Clarissa Lassen</h3>
+        <p>Gerente de Vendas</p>
+      </div>
+      <div class="membro">
+        <img src="leonardo.jpeg" alt="Marketing Criativo" />
+        <h3>Leonardo</h3>
+        <p>Equipe de Marketing</p>
+      </div>
+    </div>
+  </section>
+
+<!-- Seção Contato -->
+<section id="contato">
+  <h2>Entre em Contato Conosco!</h2>
+  <p>Tem alguma dúvida ou quer fazer um pedido? Nossa equipe está pronta para te atender!</p>
+
+  <form id="form-contato">
+    <input type="text" name="name" placeholder="Seu nome" required />
+    <input type="email" name="email" placeholder="Seu e-mail" required />
+    <textarea name="message" placeholder="Sua mensagem" rows="4" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  
+  <div id="mensagem-sucesso" style="display:none; color: green;">
+    Obrigado pelo contato! Sua mensagem foi enviada com sucesso. 💌
+  </div>
+  
+  <script>
+    document.getElementById("form-contato").addEventListener("submit", function (e) {
+      e.preventDefault(); // Evita o redirecionamento
+  
+      const data = new FormData(this);
+      fetch("https://formspree.io/f/xpwdnagr", {
+        method: "POST",
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(response => {
+        if (response.ok) {
+          document.getElementById("mensagem-sucesso").style.display = "block";
+          this.reset();
+        } else {
+          alert("Erro ao enviar. Tente novamente.");
+        }
+      }).catch(error => {
+        alert("Erro de rede. Verifique sua conexão e tente novamente.");
+      });
+    });
+  </script>
+  
+
+
+
+  <script>
+    // Função para mostrar a mensagem de sucesso ao enviar o formulário
+    function mostrarMensagem() {
+      document.getElementById('mensagem-sucesso').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
